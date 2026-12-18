@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="uk">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Метод Хука-Дживса | ДО</title>
+        <link rel="stylesheet" href="styles.css" />
+        <script src="algorithms.js" defer></script>
+        <script src="app.js" defer></script>
+    </head>
+    <body>
+        <main class="workspace">
+            <header class="page-header">
+                <h1>Метод Хука-Дживса</h1>
+                <span>ЛР №3</span>
+            </header>
+            <section aria-labelledby="input-title">
+                <h2 id="input-title">Вихідні дані</h2>
+                <form id="form">
+                    <div class="fields">
+                        <label class="expression"
+                            >Цільова функція f(x)
+                            <input id="expr" value="(x1-2)^2+(x2-3)^2" required spellcheck="false" />
+                        </label>
+                        <label
+                            >Початкова точка (через ;)
+                            <input id="start" value="0; 0" required />
+                        </label>
+                        <label
+                            >Кроки h (через ;)
+                            <input id="steps" value="1; 1" required />
+                        </label>
+                        <label
+                            >Коефіцієнт зменшення α
+                            <input id="alpha" type="number" step="any" min="1" value="2" required />
+                        </label>
+                        <label
+                            >Точність ε
+                            <input id="eps" type="number" step="any" min="0" value="0.01" required />
+                        </label>
+                    </div>
+                    <div class="actions">
+                        <button type="submit">
+                            Розрахувати <span class="button-arrow" aria-hidden="true">→</span>
+                        </button>
+                        <button type="button" id="all" class="secondary">
+                            Провести експерименти <span class="button-arrow" aria-hidden="true">↘</span>
+                        </button>
+                    </div>
+                    <p id="error" role="alert" hidden></p>
+                </form>
+            </section>
+            <div id="output" hidden>
+                <section aria-labelledby="result-title">
+                    <h2 id="result-title">Результат</h2>
+                    <dl class="metrics" id="metrics"></dl>
+                </section>
+                <section aria-labelledby="trace-title">
+                    <h2 id="trace-title">Таблиця ітерацій</h2>
+                    <div class="table-wrap" tabindex="0" role="region" aria-label="Ітерації">
+                        <table id="trace"></table>
+                    </div>
+                </section>
+                <section aria-labelledby="plot-title">
+                    <h2 id="plot-title">Збіжність</h2>
+                    <figure>
+                        <figcaption>Значення функції в базовій точці</figcaption>
+                        <svg
+                            class="chart"
+                            id="convergence"
+                            role="img"
+                            aria-label="Значення функції за ітераціями"
+                        ></svg>
+                    </figure>
+                </section>
+            </div>
+            <section id="research" hidden aria-labelledby="research-title">
+                <h2 id="research-title">Дослідження параметрів</h2>
+                <div class="table-wrap" tabindex="0" role="region" aria-label="Експерименти">
+                    <table id="experiments"></table>
+                </div>
+                <div class="research-grid" id="charts"></div>
+            </section>
+        </main>
+    </body>
+</html>
